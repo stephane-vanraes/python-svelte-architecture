@@ -1,4 +1,4 @@
-# packages/main.py
+# packages/desktop/main.py
 from data.factory import make_repository
 from ui import start
 

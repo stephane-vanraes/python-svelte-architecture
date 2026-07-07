@@ -6,6 +6,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest"]
+codegen = ["pydantic>=2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

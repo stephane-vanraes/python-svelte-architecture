@@ -12,7 +12,7 @@ def summarize(request: SummarizeRequest) -> Summary:
             maximum=None,
         )
 
-      count = len(numbers)
+    count = len(numbers)
     total = sum(numbers)
 
     return Summary(

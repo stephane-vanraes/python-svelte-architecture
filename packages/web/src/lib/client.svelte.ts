@@ -1,5 +1,6 @@
 import summarize from './workers/actions/summarize';
 import init from './workers/actions/init';
+import type { SummarizeOutput } from './workers/actions/types';
 
 export default (() => {
 	let worker: Worker;
@@ -14,9 +15,7 @@ export default (() => {
 		get initializing() {
 			return initializing;
 		},
-		summarize(numbers: number[]): Promise<{
-			sum: number;
-		}> {
+		summarize(numbers: number[]): Promise<SummarizeOutput> {
 			return summarize(worker, { numbers: $state.snapshot(numbers) });
 		}
 	};

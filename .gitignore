@@ -6,6 +6,10 @@ build/
 dist/
 *.whl
 
+# Generated from core's models — see packages/build.sh
+packages/web/schemas/
+packages/web/src/lib/generated/
+
 # Editable install / packaging metadata
 *.egg-link
 .pytest_cache/

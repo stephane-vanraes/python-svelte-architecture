@@ -1,4 +1,4 @@
-# packages/data/logging.py
+# packages/desktop/data/logger.py
 from app_core import Summary
 from colorama import Fore, Style
 

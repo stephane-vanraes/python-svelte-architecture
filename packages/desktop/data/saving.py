@@ -1,4 +1,4 @@
-# packages/data/logging.py
+# packages/desktop/data/saving.py
 from app_core import Summary
 
 
