@@ -13,7 +13,7 @@ self.onmessage = async (e) => {
 			pyodide = await loadPyodide({ indexURL: '/pyodide/' });
 			await pyodide.loadPackage('micropip');
 			const micropip = pyodide.pyimport('micropip');
-			await micropip.install('/wheels/app_core-0.1.0-py3-none-any.whl');
+			await micropip.install(`/wheels/${import.meta.env.VITE_CORE_WHEEL}`);
 
 			pyodide.runPython(`
 import json

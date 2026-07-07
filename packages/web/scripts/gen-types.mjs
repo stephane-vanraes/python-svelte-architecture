@@ -3,6 +3,7 @@
 // app_core dataclass) into a single generated TypeScript file. Run via
 // `npm run gen:types`, after regenerating the schemas.
 import { compile } from 'json-schema-to-typescript';
+import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -11,6 +12,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const schemasDir = path.join(here, '..', 'schemas');
 const outDir = path.join(here, '..', 'src', 'lib', 'generated');
 const outFile = path.join(outDir, 'core.ts');
+
+if (!existsSync(schemasDir)) {
+	throw new Error(`${schemasDir} does not exist — run gen_schema.py first`);
+}
 
 const schemaFiles = (await readdir(schemasDir)).filter((f) => f.endsWith('.schema.json')).sort();
 

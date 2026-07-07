@@ -45,12 +45,23 @@ packages/
   cross it. Live objects (a colour code now, a DB connection later) get
   constructed on the near side, in the factory or the adapter.
 - **Web's TS types are generated from core's models, not hand-written.**
-  `gen_schema.py` turns `models.py`'s dataclasses into JSON Schema via
+  `gen_schema.py` turns `app_core.__all__`'s dataclasses into JSON Schema via
   pydantic's `TypeAdapter` (pydantic is a dev-only `codegen` dependency of
   core — it's never imported by `app_core` itself, so it never ships in the
   wheel); `gen-types.mjs` compiles that schema into
   `web/src/lib/generated/core.ts`. One source of truth instead of two
-  hand-synced copies.
+  hand-synced copies. Models are discovered via `__all__` (core's public
+  surface, per `__init__.py`) rather than a hardcoded list in the script, so
+  adding, removing, or renaming a public model doesn't require touching the
+  codegen script — and models left out of `__all__` are treated as internal
+  and never exposed to web.
+- **The wheel filename isn't hardcoded in web source.** `build.sh` writes it
+  to `web/.env.local` as `VITE_CORE_WHEEL` after building; `worker.ts` reads
+  `import.meta.env.VITE_CORE_WHEEL` to build the install path. Bumping
+  core's version no longer requires a matching manual edit in the worker.
+  `.env.local` is fully owned by `build.sh` (overwritten every run) — any
+  other env vars (a DB connection string, an API key) belong in `web/.env`
+  instead, since Vite merges both and `build.sh` never touches `.env`.
 
 ## Running the desktop app
 
