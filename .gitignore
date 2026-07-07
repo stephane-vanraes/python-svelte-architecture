@@ -1,0 +1,21 @@
+# Byte-compiled / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.whl
+
+# Editable install / packaging metadata
+*.egg-link
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
